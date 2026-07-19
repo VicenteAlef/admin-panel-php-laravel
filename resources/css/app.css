@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* 1. Mapeamento dos arquivos nativos do Laravel */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* 2. Mapeamento das nossas views e scripts do AppBase */
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+/* 3. Configuração do Tema */
+@theme {
+    /* Mantive a 'Instrument Sans' como fallback, mas adicionei a 'Figtree' como primária se for usá-la */
+    --font-sans:
+        "Figtree", "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* 4. Isolamento do Dark Mode (Controle manual por classe) */
+@custom-variant dark (&:is(.dark *));
